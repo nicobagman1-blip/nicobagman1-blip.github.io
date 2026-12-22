@@ -1,0 +1,27 @@
+{
+  "name": "nicobagman-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal website and online CV of Nico Bågman",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:html": "html-validate \"site/**/*.html\"",
+    "lint:css": "stylelint \"site/**/*.css\"",
+    "lint": "npm run lint:html && npm run lint:css",
+    "test": "node --test tests/",
+    "check": "npm run format:check && npm run lint && npm test",
+    "serve": "python -m http.server 8000 --directory site"
+  },
+  "devDependencies": {
+    "html-validate": "11.30.0",
+    "prettier": "3.10.3",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0"
+  }
+}
