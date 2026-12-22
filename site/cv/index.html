@@ -11,7 +11,7 @@
     <title>CV · Nico Bågman</title>
     <meta
       name="description"
-      content="CV of Nico Bågman, Computer Science student in Kuopio, Finland."
+      content="CV of Nico Bågman, Computer Science student and software developer (Java, Spring Boot, C#) in Kuopio, Finland."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/css/style.css" />
@@ -26,7 +26,9 @@
     <main class="page cv">
       <header class="intro">
         <h1>Nico Bågman</h1>
-        <p class="headline">Computer Science student</p>
+        <p class="headline">
+          Computer Science student · Software developer (Java, Spring Boot, C#)
+        </p>
         <p class="location">Kuopio, Finland</p>
         <ul class="links cv-contact">
           <li>
@@ -51,60 +53,268 @@
 
       <section id="profile" aria-labelledby="profile-heading">
         <h2 id="profile-heading">Profile</h2>
-        <p class="placeholder">
-          Placeholder: two or three sentences on who I am, what I study and what
-          kind of work I am looking for.
+        <p>
+          I study Computer Science at the University of Eastern Finland in
+          Kuopio. In my free time I build complete applications from design to
+          release: a family hub web app in Java and Spring Boot with over 1,300
+          automated tests, and a Windows desktop app in C#. Before my studies I
+          worked in a hospital emergency department and served as a medical NCO,
+          where I learned to take responsibility and stay calm under pressure.
+          I'm looking for a summer job or internship in software development.
         </p>
       </section>
 
       <section id="education" aria-labelledby="education-heading">
         <h2 id="education-heading">Education</h2>
-        <article class="entry placeholder">
-          <h3>Placeholder: degree programme</h3>
-          <p class="entry-meta">Placeholder: university · start–end year</p>
-          <p>Placeholder: focus areas, notable courses or thesis topic.</p>
+        <article class="entry">
+          <h3>Bachelor of Science, Computer Science</h3>
+          <p class="entry-meta">
+            University of Eastern Finland, Kuopio · 2025 – expected 2028
+          </p>
+          <ul>
+            <li>
+              Courses: Programming 1 and Programming 2 in Java and JavaFX.
+            </li>
+            <li>
+              Course projects: an ATM simulation and a memory game (pair
+              project) in Java and JavaFX.
+            </li>
+          </ul>
+        </article>
+        <article class="entry">
+          <h3>Matriculation examination (Finnish upper secondary school)</h3>
+          <p class="entry-meta">
+            Schildt Upper Secondary School (Schildtin lukio), Jyväskylä · 2019 –
+            December 2022
+          </p>
         </article>
       </section>
 
       <section id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Projects</h2>
-        <article class="entry placeholder">
-          <h3>Placeholder: project name</h3>
-          <p class="entry-meta">Placeholder: technologies · year</p>
-          <p>Placeholder: what the project does and what I built.</p>
+        <article class="entry">
+          <h3>Vikora – family hub web app</h3>
+          <p class="entry-meta">
+            Personal project · Java 25, Spring Boot, Spring Security, Spring
+            Modulith, Thymeleaf, SQLite, Flyway · August 2026 – present
+          </p>
+          <ul>
+            <li>
+              I designed and built a self-hosted web app that gathers my
+              family’s everyday tools into one place, with a login and private
+              data for each person. The family uses it in the browser at home
+              and on their phones.
+            </li>
+            <li>
+              I built its modules: a week planner on top of Google Calendar and
+              the university timetable, a budgeting module, flashcards, an email
+              view and a job-hunt tracker with a CV analyser.
+            </li>
+            <li>
+              I added an AI assistant that runs on local language models through
+              Ollama, with the Claude API as an option.
+            </li>
+            <li>
+              I keep the code verifiable: over 1,300 automated tests, Checkstyle
+              in CI, a threat model based on the OWASP Top 10, and 10 written
+              architecture decisions. Each change goes in through a pull request
+              and a versioned release (now v4.8).
+            </li>
+            <li>
+              It grew out of two earlier apps of mine: FlashCards, a JavaFX
+              desktop app (November 2026), and Orbalance, a budgeting app
+              (December 2026).
+            </li>
+          </ul>
+        </article>
+        <article class="entry">
+          <h3>TuneDeck – manager for Walkman MP3 players</h3>
+          <p class="entry-meta">
+            Personal project · C#, .NET 10, WPF · December 2026 – present ·
+            <a
+              href="https://github.com/nicobagman1-blip/tunedeck"
+              rel="noopener noreferrer"
+              >github.com/nicobagman1-blip/tunedeck</a
+            >
+          </p>
+          <ul>
+            <li>
+              I am building a Windows desktop app that manages a Sony Walkman
+              over MTP, a connection Windows Explorer can copy to but cannot
+              organise.
+            </li>
+            <li>
+              It adds, moves, renames and deletes songs, fixes their tags, and
+              tidies the library into artist and album folders. Every change is
+              previewed first, and deleted songs can be restored for 30 days.
+            </li>
+          </ul>
+        </article>
+        <article class="entry">
+          <h3>Personal website and online CV</h3>
+          <p class="entry-meta">
+            Personal project · HTML, CSS, GitHub Pages, GitHub Actions ·
+            December 2026 – present ·
+            <a
+              href="https://github.com/nicobagman1-blip/nicobagman1-blip.github.io"
+              rel="noopener noreferrer"
+              >github.com/nicobagman1-blip/nicobagman1-blip.github.io</a
+            >
+          </p>
+          <ul>
+            <li>
+              I built a static personal site with no JavaScript and a strict
+              Content Security Policy.
+            </li>
+            <li>
+              HTML validation, linting and tests run in CI, and the PDF version
+              of the CV is generated from the web page.
+            </li>
+          </ul>
         </article>
       </section>
 
       <section id="work" aria-labelledby="work-heading">
         <h2 id="work-heading">Work experience</h2>
-        <article class="entry placeholder">
-          <h3>Placeholder: job title</h3>
-          <p class="entry-meta">Placeholder: employer · start–end</p>
-          <p>Placeholder: main responsibilities and results.</p>
+        <article class="entry">
+          <h3>Medical NCO, conscript service</h3>
+          <p class="entry-meta">
+            Finnish Defence Forces, Air Force Academy, Tikkakoski · January 2024
+            – December 2024 · Rank: Corporal (alikersantti)
+          </p>
+          <ul>
+            <li>
+              After basic training and NCO school, I served as a medical NCO at
+              the Luonetjärvi health station.
+            </li>
+            <li>
+              I staffed the health station’s on-call duty, transported patients
+              to Hospital Nova in Jyväskylä and handled the daily work of a
+              medic.
+            </li>
+            <li>I also trained for my wartime role as a medical NCO.</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <h3>Ward assistant, emergency department</h3>
+          <p class="entry-meta">
+            Hospital Nova, Jyväskylä · January 2023 – January 2024
+          </p>
+          <ul>
+            <li>I trained new employees for the ward assistant role.</li>
+            <li>
+              I kept the emergency department’s patient beds clean and ready and
+              restocked supplies.
+            </li>
+            <li>
+              I heated and served meals to bedridden patients, and helped nurses
+              and patients whenever needed.
+            </li>
+            <li>
+              I worked in a fast-paced team where the atmosphere stayed positive
+              even on hard days, and I learned to keep my work steady under
+              pressure.
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="trust" aria-labelledby="trust-heading">
+        <h2 id="trust-heading">Positions of trust</h2>
+        <article class="entry">
+          <h3>Vice Chair, Board of Serveri ry</h3>
+          <p class="entry-meta">
+            Serveri ry, the student association for computer science students at
+            the University of Eastern Finland, Kuopio · Board term 2027
+          </p>
+          <p>I was elected vice chair for the 2027 board term.</p>
+        </article>
+        <article class="entry">
+          <h3>Event Manager, Board of Serveri ry</h3>
+          <p class="entry-meta">Serveri ry · Board term 2026</p>
+          <p>
+            I was elected to the board as event manager and organised the
+            association’s events.
+          </p>
         </article>
       </section>
 
       <section id="skills" aria-labelledby="skills-heading">
         <h2 id="skills-heading">Skills</h2>
-        <ul class="placeholder">
-          <li>Placeholder: programming languages</li>
-          <li>Placeholder: frameworks and tools</li>
-          <li>Placeholder: other skills</li>
-        </ul>
+        <div class="entry">
+          <h3>Technical skills</h3>
+          <ul>
+            <li>
+              Programming languages: Java (main), C#, JavaScript, SQL, HTML, CSS
+            </li>
+            <li>
+              Frameworks: Spring Boot, Spring Security, Spring Modulith,
+              Thymeleaf, JavaFX, WPF (.NET)
+            </li>
+            <li>
+              Tools: Git and GitHub, GitHub Actions, Maven, IntelliJ IDEA,
+              SQLite, Flyway, Checkstyle
+            </li>
+            <li>
+              Ways of working: automated testing and test-first development,
+              pull requests and code review, architecture decision records,
+              threat modelling with the OWASP Top 10, versioned releases
+            </li>
+            <li>
+              AI-assisted development: Claude Code, the Claude API, local
+              language models with Ollama
+            </li>
+          </ul>
+        </div>
+        <div class="entry">
+          <h3>Working-life skills</h3>
+          <ul>
+            <li>Reliable and hardworking: I finish what I start</li>
+            <li>Onboarding: I trained new employees at Hospital Nova</li>
+            <li>
+              Leadership and event organising: board of Serveri ry, event
+              manager 2026 and vice chair 2027
+            </li>
+            <li>
+              Calm under pressure, from emergency department and medic work
+            </li>
+            <li>
+              Teamwork with health-care professionals, and patient service
+            </li>
+          </ul>
+        </div>
       </section>
 
       <section id="languages" aria-labelledby="languages-heading">
         <h2 id="languages-heading">Languages</h2>
-        <ul class="placeholder">
-          <li>Placeholder: language · level</li>
-          <li>Placeholder: language · level</li>
+        <ul class="inline-list">
+          <li>Finnish: native</li>
+          <li>English: fluent</li>
+          <li>Swedish: basic</li>
         </ul>
       </section>
 
       <section id="courses" aria-labelledby="courses-heading">
         <h2 id="courses-heading">Courses and certificates</h2>
-        <ul class="placeholder">
-          <li>Placeholder: course or certificate · issuer · year</li>
+        <ul>
+          <li>
+            NCO school and medical NCO training, Finnish Defence Forces, 2024
+          </li>
+          <li>
+            First aid certificates EA 1 and EA 2, Finnish Red Cross, valid until
+            March 2027
+          </li>
+          <li>Driving licence, category B</li>
+        </ul>
+      </section>
+
+      <section id="hobbies" aria-labelledby="hobbies-heading">
+        <h2 id="hobbies-heading">Hobbies and interests</h2>
+        <ul class="inline-list">
+          <li>Chess</li>
+          <li>Reading</li>
+          <li>Sports: gym and running</li>
+          <li>Gaming, and building my own software tools in my free time</li>
         </ul>
       </section>
     </main>

@@ -37,9 +37,24 @@ formatting. CI runs the same on every pull request.
 
 ## Deploy and roll back
 
-Not deployed yet. Once GitHub Pages is turned on, every merge to `main` publishes `site/`.
-To roll back, revert the bad merge commit on a branch, open a PR and merge it; the revert deploys
-like any other change.
+The site is live at <https://nicobagman1-blip.github.io>. Every merge to `main` runs
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml): it runs `npm run check` again, then
+publishes `site/` to GitHub Pages. Nothing else is deployed. Repo settings: Pages source is
+"GitHub Actions", and only `main` may deploy to the `github-pages` environment.
+
+To redeploy without a change: Actions → "Deploy to GitHub Pages" → "Run workflow" on `main`.
+
+To roll back:
+
+1. Usual way: revert the bad merge commit on a branch (`git revert -m 1 <merge sha>`), open a PR
+   and merge it. The revert deploys like any other change.
+2. Quick way, while the revert is under review: open the last good run of "Deploy to GitHub Pages"
+   in the Actions tab and choose "Re-run all jobs". It rebuilds and redeploys that commit. The next
+   merge to `main` deploys `main` again, so still merge the revert.
+
+Releases are tagged on `main` (`v1.0.0`, ...) with an entry in [CHANGELOG.md](CHANGELOG.md).
+To update the CV, edit `site/cv/index.html`, run `npm run build:pdf` and commit the PDF and
+`scripts/cv-pdf.sha256` with it.
 
 ## License
 

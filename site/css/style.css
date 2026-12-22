@@ -177,13 +177,11 @@ h3 {
   color: var(--text-muted);
 }
 
-/* Marks text still to be written, so it can't be mistaken for real content. */
-.placeholder {
-  padding-left: 0.75rem;
-  font-style: italic;
-  border-left: 3px dashed var(--border);
+.cv section ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.25rem;
 }
 
-ul.placeholder {
-  padding-left: 2rem;
+.cv section li + li {
+  margin-top: 0.2rem;
 }
