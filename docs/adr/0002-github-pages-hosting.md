@@ -8,8 +8,8 @@ The site is static. Hosting should be free, use HTTPS, and live next to the code
 
 ## Decision
 
-GitHub Pages at `https://nicobagman1-blip.github.io`, from this repository, deployed by a GitHub
-Actions workflow (added when Pages is turned on) that publishes only `site/`. A custom domain can be added later without changes
+GitHub Pages at `https://nicobagman1-blip.github.io`, from this repository, deployed by the GitHub
+Actions workflow `.github/workflows/pages.yml`, which publishes only `site/`. A custom domain can be added later without changes
 to the site.
 
 ## Consequences

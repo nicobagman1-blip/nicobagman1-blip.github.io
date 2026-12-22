@@ -199,42 +199,72 @@ const CV_SECTIONS = [
   "Education",
   "Projects",
   "Work experience",
+  "Positions of trust",
   "Skills",
   "Languages",
   "Courses and certificates",
+  "Hobbies and interests",
 ];
 
-test("CV has every section, in order, each with marked placeholder text", () => {
-  const sections = [...cv.matchAll(/<section[^>]*>([\s\S]*?)<\/section>/g)].map(
-    (m) => m[1],
+const cvSections = [...cv.matchAll(/<section[^>]*>([\s\S]*?)<\/section>/g)].map(
+  (m) => m[1],
+);
+
+test("CV has every section, in order, each with content", () => {
+  const headings = cvSections.map(
+    (s) => s.match(/<h2[^>]*>([^<]+)<\/h2>/)?.[1],
   );
-  const headings = sections.map((s) => s.match(/<h2[^>]*>([^<]+)<\/h2>/)?.[1]);
   assert.deepEqual(headings, CV_SECTIONS);
-  for (const [i, section] of sections.entries()) {
-    assert.match(
-      section,
-      /class="[^"]*placeholder/,
-      `${headings[i]}: no marker`,
-    );
-    assert.match(
-      section,
-      /Placeholder:/,
-      `${headings[i]}: no placeholder text`,
-    );
+  for (const [i, section] of cvSections.entries()) {
+    assert.match(section, /<(p|li)[\s>]/, `${headings[i]}: empty`);
   }
 });
 
-test("CV shows its contact addresses as link text, so they stay readable on paper", () => {
+// Notes from the master CV ("[Add: ...]", "[tailor: ...]") or the old placeholders must not ship.
+const unfinished =
+  /placeholder|\[(add|tailor|optional|master)\b|lorem ipsum|\bTODO\b/i;
+
+test("unfinished-text pattern catches what it should", () => {
+  for (const sample of [
+    "Placeholder: job title",
+    'class="placeholder"',
+    "[Add: other courses]",
+    "[tailor: company]",
+    "[Optional: subjects]",
+  ]) {
+    assert.match(sample, unfinished, sample);
+  }
+  assert.doesNotMatch("Programming 1 and Programming 2", unfinished);
+});
+
+test("CV holds no placeholder or unfinished text", () => {
+  assert.doesNotMatch(cv, unfinished);
+  assert.doesNotMatch(read(join(SITE, "css", "style.css")), /\.placeholder/);
+});
+
+test("CV shows every external link's address as its text, so it stays readable on paper", () => {
   const external = linkTexts(cv).filter((l) =>
     /^(https:|mailto:)/.test(l.href),
   );
-  assert.equal(external.length, 3);
+  assert.ok(external.length >= 3);
   for (const { href, text } of external) {
     const address = decodeURIComponent(href)
       .replace(/^(https:\/\/(www\.)?|mailto:)/, "")
       .replace(/\/$/, "");
     assert.equal(text, address);
   }
+});
+
+test("CV header lists exactly the public contact details: email, LinkedIn, GitHub", () => {
+  const header = cv.match(/<header class="intro">([\s\S]*?)<\/header>/)[1];
+  assert.deepEqual(
+    linkTexts(header).map((l) => l.href),
+    [
+      "mailto:nicobo.dev@gmail.com",
+      "https://www.linkedin.com/in/nico-b%C3%A5gman-2733a0396/",
+      "https://github.com/nicobagman1-blip",
+    ],
+  );
 });
 
 test("print stylesheet hides navigation and footer and prints black on white", () => {
