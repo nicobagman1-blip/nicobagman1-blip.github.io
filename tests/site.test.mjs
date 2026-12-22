@@ -220,6 +220,12 @@ test("CV has every section, in order, each with content", () => {
   }
 });
 
+test("Projects lists the small-business website as an in-progress client project", () => {
+  const projects = cvSections[CV_SECTIONS.indexOf("Projects")];
+  assert.match(projects, /<h3>Website for a small business<\/h3>/);
+  assert.match(projects, /Client project · December 2026 – in progress/);
+});
+
 // Notes from the master CV ("[Add: ...]", "[tailor: ...]") or the old placeholders must not ship.
 const unfinished =
   /placeholder|\[(add|tailor|optional|master)\b|lorem ipsum|\bTODO\b/i;
@@ -231,6 +237,7 @@ test("unfinished-text pattern catches what it should", () => {
     "[Add: other courses]",
     "[tailor: company]",
     "[Optional: subjects]",
+    "[Add when finished: what the site does]",
   ]) {
     assert.match(sample, unfinished, sample);
   }

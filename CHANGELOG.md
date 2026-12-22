@@ -4,6 +4,12 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-22
+
+### Added
+
+- CV: the small-business website, an in-progress client project, as in the master CV. PDF rebuilt.
+
 ## [1.0.0] - 2026-12-22
 
 ### Added
