@@ -1,0 +1,65 @@
+/* Print and PDF: A4, black on white, no screen-only navigation. */
+@page {
+  size: a4;
+  margin: 15mm 18mm;
+}
+
+:root {
+  color-scheme: light;
+
+  --bg: #fff;
+  --text: #000;
+  --text-muted: #333;
+  --accent: #000;
+  --accent-hover: #000;
+  --border: #999;
+}
+
+html {
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+
+body {
+  min-height: 0;
+}
+
+.cv-nav,
+.footer,
+.cta {
+  display: none;
+}
+
+.page {
+  max-width: none;
+  padding: 0;
+}
+
+.intro::before {
+  display: none;
+}
+
+h1 {
+  font-size: 22pt;
+}
+
+h2 {
+  margin: 1.25rem 0 0.4rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--border);
+  break-after: avoid;
+}
+
+h3 {
+  break-after: avoid;
+}
+
+.entry,
+li {
+  break-inside: avoid;
+}
+
+p {
+  orphans: 3;
+  widows: 3;
+}

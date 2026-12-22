@@ -16,7 +16,8 @@
     "lint": "npm run lint:html && npm run lint:css",
     "test": "node --test tests/",
     "check": "npm run format:check && npm run lint && npm test",
-    "serve": "python -m http.server 8000 --directory site"
+    "serve": "python -m http.server 8000 --directory site",
+    "build:pdf": "node scripts/build-cv-pdf.mjs"
   },
   "devDependencies": {
     "html-validate": "11.30.0",

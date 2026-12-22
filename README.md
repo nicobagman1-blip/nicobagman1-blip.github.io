@@ -15,7 +15,16 @@ npm ci
 npm run serve
 ```
 
-Then open <http://localhost:8000>.
+Then open <http://localhost:8000>; the CV is at <http://localhost:8000/cv/>.
+
+## Update the CV PDF
+
+After changing `site/cv/index.html` or the CSS, rebuild the PDF (needs Microsoft Edge, or set
+`EDGE_PATH` to Edge or Chrome) and commit it; a test fails until you do:
+
+```powershell
+npm run build:pdf
+```
 
 ## Test
 

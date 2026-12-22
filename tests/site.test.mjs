@@ -5,6 +5,11 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  HASH_PATH,
+  PDF_PATH,
+  sourcesHash,
+} from "../scripts/cv-pdf-sources.mjs";
 
 const SITE = fileURLToPath(new URL("../site/", import.meta.url));
 
@@ -22,6 +27,7 @@ const textFiles = files.filter((f) => /\.(html|css|svg|txt)$/.test(f));
 const read = (f) => readFileSync(f, "utf8");
 const name = (f) => relative(SITE, f).split(sep).join("/");
 const home = read(join(SITE, "index.html"));
+const cv = read(join(SITE, "cv", "index.html"));
 
 function attrValues(html, attr) {
   return [...html.matchAll(new RegExp(`\\s${attr}="([^"]*)"`, "g"))].map(
@@ -31,8 +37,9 @@ function attrValues(html, attr) {
 
 const isExternal = (url) => /^(https?:)?\/\//i.test(url);
 
-test("site has a home page and a 404 page", () => {
+test("site has a home page, a CV page and a 404 page", () => {
   assert.ok(existsSync(join(SITE, "index.html")));
+  assert.ok(existsSync(join(SITE, "cv", "index.html")));
   assert.ok(existsSync(join(SITE, "404.html")));
 });
 
@@ -171,4 +178,99 @@ test("text and link colours meet WCAG AA contrast in light and dark mode", () =>
       );
     }
   }
+});
+
+// Returns each link's href and text. Prettier may break the closing tag as "</a\n>".
+function linkTexts(html) {
+  return [
+    ...html.matchAll(/<a\s[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a\s*>/g),
+  ].map((m) => ({ href: m[1], text: m[2].replace(/\s+/g, " ").trim() }));
+}
+
+test('home page has a "View my CV" link to /cv/, and the CV links home', () => {
+  assert.ok(
+    linkTexts(home).some((l) => l.href === "/cv/" && l.text === "View my CV"),
+  );
+  assert.ok(linkTexts(cv).some((l) => l.href === "/"));
+});
+
+const CV_SECTIONS = [
+  "Profile",
+  "Education",
+  "Projects",
+  "Work experience",
+  "Skills",
+  "Languages",
+  "Courses and certificates",
+];
+
+test("CV has every section, in order, each with marked placeholder text", () => {
+  const sections = [...cv.matchAll(/<section[^>]*>([\s\S]*?)<\/section>/g)].map(
+    (m) => m[1],
+  );
+  const headings = sections.map((s) => s.match(/<h2[^>]*>([^<]+)<\/h2>/)?.[1]);
+  assert.deepEqual(headings, CV_SECTIONS);
+  for (const [i, section] of sections.entries()) {
+    assert.match(
+      section,
+      /class="[^"]*placeholder/,
+      `${headings[i]}: no marker`,
+    );
+    assert.match(
+      section,
+      /Placeholder:/,
+      `${headings[i]}: no placeholder text`,
+    );
+  }
+});
+
+test("CV shows its contact addresses as link text, so they stay readable on paper", () => {
+  const external = linkTexts(cv).filter((l) =>
+    /^(https:|mailto:)/.test(l.href),
+  );
+  assert.equal(external.length, 3);
+  for (const { href, text } of external) {
+    const address = decodeURIComponent(href)
+      .replace(/^(https:\/\/(www\.)?|mailto:)/, "")
+      .replace(/\/$/, "");
+    assert.equal(text, address);
+  }
+});
+
+test("print stylesheet hides navigation and footer and prints black on white", () => {
+  const print = read(join(SITE, "css", "print.css"));
+  assert.match(print, /size:\s*a4/i);
+  assert.match(print, /\.cv-nav,\s*\.footer[^{]*{\s*display:\s*none/);
+  assert.match(print, /--bg:\s*#fff;/);
+  assert.match(print, /--text:\s*#000;/);
+  for (const page of [home, cv]) {
+    assert.match(page, /href="\/css\/print\.css" media="print"/);
+  }
+});
+
+test("CV links to a downloadable PDF", () => {
+  assert.ok(
+    linkTexts(cv).some(
+      (l) => l.href === "/cv/nico-bagman-cv.pdf" && l.text === "Download PDF",
+    ),
+  );
+});
+
+test("CV PDF is an A4 PDF", () => {
+  const pdf = readFileSync(PDF_PATH, "latin1");
+  assert.ok(pdf.startsWith("%PDF-"));
+  const boxes = [...pdf.matchAll(/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g)];
+  assert.ok(boxes.length > 0, "no pages");
+  for (const [, w, h] of boxes) {
+    // A4 is 595 x 842 points; Chromium rounds down slightly.
+    assert.ok(Math.abs(w - 595) < 2 && Math.abs(h - 842) < 2, `${w} x ${h}`);
+  }
+});
+
+test("CV PDF was rebuilt after the last change to the CV page or styles", () => {
+  assert.equal(
+    readFileSync(HASH_PATH, "utf8").trim(),
+    sourcesHash(),
+    "run `npm run build:pdf` and commit the new PDF",
+  );
 });

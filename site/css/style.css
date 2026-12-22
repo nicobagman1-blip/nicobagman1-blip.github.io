@@ -125,8 +125,65 @@ a:focus-visible {
   margin: 0;
 }
 
-@media print {
-  .footer {
-    display: none;
-  }
+.button {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+}
+
+.cta {
+  margin: 2rem 0 0;
+}
+
+.cv-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.cv {
+  padding-top: 2rem;
+}
+
+.cv-contact {
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.entry + .entry {
+  margin-top: 1.25rem;
+}
+
+.entry p {
+  margin: 0.25rem 0 0;
+}
+
+.entry-meta {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Marks text still to be written, so it can't be mistaken for real content. */
+.placeholder {
+  padding-left: 0.75rem;
+  font-style: italic;
+  border-left: 3px dashed var(--border);
+}
+
+ul.placeholder {
+  padding-left: 2rem;
 }
