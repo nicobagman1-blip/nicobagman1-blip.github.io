@@ -5,6 +5,7 @@ import {
   existsSync,
   mkdtempSync,
   readFileSync,
+  statSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -36,18 +37,23 @@ function findBrowser() {
 // Serves only files inside site/, read-only, on the loopback interface.
 function serveSite() {
   const server = createServer((req, res) => {
-    let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
-    if (path.endsWith("/")) path += "index.html";
-    const file = normalize(join(SITE, path));
-    // SITE ends with a separator, so this also rejects siblings like site-old/.
-    if (!file.startsWith(normalize(SITE)) || !existsSync(file)) {
+    // Any bad request (malformed URL, directory, outside site/) gets a 404, never a crash.
+    try {
+      let path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+      if (path.endsWith("/")) path += "index.html";
+      const file = normalize(join(SITE, path));
+      // SITE ends with a separator, so this also rejects siblings like site-old/.
+      if (!file.startsWith(normalize(SITE)) || !statSync(file).isFile()) {
+        throw new Error("not servable");
+      }
+      const body = readFileSync(file);
+      res.writeHead(200, {
+        "Content-Type": TYPES[extname(file)] ?? "application/octet-stream",
+      });
+      res.end(body);
+    } catch {
       res.writeHead(404).end();
-      return;
     }
-    res.writeHead(200, {
-      "Content-Type": TYPES[extname(file)] ?? "application/octet-stream",
-    });
-    res.end(readFileSync(file));
   });
   return new Promise((resolve) =>
     server.listen(0, "127.0.0.1", () => resolve(server)),
